@@ -1,0 +1,42 @@
+<div class="mt-4">
+  <h3>Submitted Students</h3>
+
+  <!-- Filters -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <input type="text" class="form-control" placeholder="Search by Name" [(ngModel)]="searchText">
+    </div>
+    <div class="col-md-6">
+      <select class="form-control" [(ngModel)]="classFilter">
+        <option value="">Filter by Class</option>
+        <option *ngFor="let cls of classes" [value]="cls">{{cls}}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Students Table -->
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th (click)="sortStudents('fullName')" style="cursor:pointer">Name</th>
+        <th (click)="sortStudents('studentClass')" style="cursor:pointer">Class</th>
+        <th>Stream</th>
+        <th>Parent Name</th>
+        <th>Phone</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let student of students | search:searchText | filterClass:classFilter">
+        <td>{{student.fullName}}</td>
+        <td>{{student.studentClass}}</td>
+        <td>{{student.preferredStream || '-'}}</td>
+        <td>{{student.parentName}}</td>
+        <td>{{student.phone}}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="(students | search:searchText | filterClass:classFilter).length === 0" class="text-center mt-2">
+    No students found.
+  </div>
+</div>

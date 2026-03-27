@@ -1,0 +1,164 @@
+<div class="container mt-4">
+  <h2>School Admission Form</h2>
+  <form [formGroup]="admissionForm" (ngSubmit)="onSubmit()">
+
+    <!-- Full Name -->
+    <div class="mb-3">
+      <label>Full Name</label>
+      <input type="text" class="form-control" formControlName="fullName"
+             [class.is-invalid]="admissionForm.get('fullName')?.invalid && admissionForm.get('fullName')?.touched">
+      <div class="text-danger mt-1" *ngIf="admissionForm.get('fullName')?.touched && admissionForm.get('fullName')?.invalid">
+        <div *ngIf="admissionForm.get('fullName')?.errors?.['required']">Full Name is required.</div>
+        <div *ngIf="admissionForm.get('fullName')?.errors?.['minlength']">Minimum 3 characters required.</div>
+      </div>
+    </div>
+
+    <!-- Date of Birth -->
+    <div class="mb-3">
+      <label>Date of Birth</label>
+      <input type="date" class="form-control" formControlName="dob"
+             [class.is-invalid]="admissionForm.get('dob')?.invalid && admissionForm.get('dob')?.touched">
+      <div class="text-danger mt-1" *ngIf="admissionForm.get('dob')?.touched && admissionForm.get('dob')?.invalid">
+        <div *ngIf="admissionForm.get('dob')?.errors?.['required']">DOB is required.</div>
+        <div *ngIf="admissionForm.get('dob')?.errors?.['ageInvalid']">Age must be ≥ 5 years.</div>
+      </div>
+    </div>
+
+    <!-- Gender -->
+    <div class="mb-3">
+      <label>Gender</label><br>
+      <div class="form-check form-check-inline">
+        <input type="radio" value="Male" formControlName="gender" class="form-check-input"> Male
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="radio" value="Female" formControlName="gender" class="form-check-input"> Female
+      </div>
+      <div class="form-check form-check-inline">
+        <input type="radio" value="Other" formControlName="gender" class="form-check-input"> Other
+      </div>
+      <div class="text-danger mt-1" *ngIf="admissionForm.get('gender')?.touched && admissionForm.get('gender')?.invalid">
+        Gender is required.
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label>Email</label>
+      <input type="email" class="form-control" formControlName="email"
+             [class.is-invalid]="admissionForm.get('email')?.invalid && admissionForm.get('email')?.touched">
+      <div class="text-danger mt-1" *ngIf="admissionForm.get('email')?.touched && admissionForm.get('email')?.invalid">
+        <div *ngIf="admissionForm.get('email')?.errors?.['required']">Email is required.</div>
+        <div *ngIf="admissionForm.get('email')?.errors?.['email']">Invalid email format.</div>
+      </div>
+    </div>
+
+    <!-- Phone -->
+    <div class="mb-3">
+      <label>Phone</label>
+      <input type="text" class="form-control" formControlName="phone"
+             [class.is-invalid]="admissionForm.get('phone')?.invalid && admissionForm.get('phone')?.touched">
+      <div class="text-danger mt-1" *ngIf="admissionForm.get('phone')?.touched && admissionForm.get('phone')?.invalid">
+        <div *ngIf="admissionForm.get('phone')?.errors?.['required']">Phone is required.</div>
+        <div *ngIf="admissionForm.get('phone')?.errors?.['pattern']">Phone must be 10 digits.</div>
+      </div>
+    </div>
+
+    <!-- Address -->
+    <div class="mb-3">
+      <label>Country</label>
+      <select class="form-control" formControlName="country">
+        <option value="">Select Country</option>
+        <option *ngFor="let country of countries" [value]="country">{{country}}</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>State</label>
+      <select class="form-control" formControlName="state">
+        <option value="">Select State</option>
+        <option *ngFor="let state of states[admissionForm.get('country')?.value] || []" [value]="state">{{state}}</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>City</label>
+      <input type="text" class="form-control" formControlName="city">
+    </div>
+
+    <div class="mb-3">
+      <label>Pincode</label>
+      <input type="text" class="form-control" formControlName="pincode">
+    </div>
+
+    <!-- Class -->
+    <div class="mb-3">
+      <label>Class</label>
+      <select class="form-control" formControlName="studentClass">
+        <option value="">Select Class</option>
+        <option *ngFor="let cls of classes" [value]="cls">{{cls}}</option>
+      </select>
+    </div>
+
+    <!-- Streams for Grade 11/12 -->
+    <div class="mb-3" *ngIf="['Grade 11','Grade 12'].includes(admissionForm.get('studentClass')?.value)">
+      <label>Preferred Stream</label>
+      <select class="form-control" formControlName="preferredStream">
+        <option value="">Select Stream</option>
+        <option *ngFor="let stream of streams" [value]="stream">{{stream}}</option>
+      </select>
+    </div>
+
+    <!-- Previous school name for Grade 1-5 -->
+    <div class="mb-3" *ngIf="['Grade 1','Grade 2','Grade 3','Grade 4','Grade 5'].includes(admissionForm.get('studentClass')?.value)">
+      <label>Previous School Name (optional)</label>
+      <input type="text" class="form-control" formControlName="previousSchoolName">
+    </div>
+
+    <!-- Parent details -->
+    <div class="mb-3">
+      <label>Parent Name</label>
+      <input type="text" class="form-control" formControlName="parentName">
+    </div>
+
+    <div class="mb-3">
+      <label>Relation</label>
+      <select class="form-control" formControlName="parentRelation">
+        <option value="">Select Relation</option>
+        <option>Father</option>
+        <option>Mother</option>
+        <option>Guardian</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label>Parent Phone</label>
+      <input type="text" class="form-control" formControlName="parentPhone">
+    </div>
+
+    <!-- Prior schooling -->
+    <div class="mb-3 form-check">
+      <input type="checkbox" class="form-check-input" formControlName="priorSchooling" id="priorSchooling">
+      <label class="form-check-label" for="priorSchooling">Prior Schooling?</label>
+    </div>
+
+    <!-- Nested FormGroup for Previous School -->
+    <div *ngIf="admissionForm.get('priorSchooling')?.value" formGroupName="previousSchoolDetails">
+      <div class="mb-3">
+        <label>Previous School Name</label>
+        <input type="text" class="form-control" formControlName="schoolName">
+      </div>
+
+      <div class="mb-3">
+        <label>Last Grade Completed</label>
+        <input type="text" class="form-control" formControlName="lastGrade">
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+
+  <hr>
+
+  <!-- Student List -->
+  <app-student-list [students]="students"></app-student-list>
+</div>
